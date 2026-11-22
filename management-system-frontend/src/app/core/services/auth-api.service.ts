@@ -8,6 +8,7 @@ import {classify} from "../http/http-error";
 import {LoginRequest} from "../models/login-request";
 import {RefreshRequest} from "../models/refresh-request";
 import {RegisterPayload} from "../models/register-request";
+import {basicAuthHeader} from "../http/basic-auth";
 
 
 const LOGIN_PATH = '/auth/login';
@@ -27,9 +28,8 @@ export class AuthApiService {
     private readonly logger = inject(LoggerService);
 
     async login(request: LoginRequest): Promise<AuthResponse> {
-        // Credentials go in the Authorization header (Basic email:password), no body
         const response = await this.call<TokenResponse>(LOGIN_PATH, null, {
-            Authorization: `Basic ${this.basic(request.email, request.password)}`,
+            Authorization: basicAuthHeader(request.email, request.password),
         });
 
         const tokens = response.body;
@@ -70,19 +70,12 @@ export class AuthApiService {
     private async call<T>(
         path: string,
         body: RefreshRequest | null = null,
-        headers?: Record<string, string>,
-    ): Promise<HttpResponse<T>> {
+        headers?: Record<string, string>): Promise<HttpResponse<T>> {
         try {
             return await this.api.post<T>(path, body, {public: true, headers});
         } catch (error) {
             throw this.toAuthError(error);
         }
-    }
-
-    /** UTF-8 safe base64 (plain btoa breaks on non-ASCII characters) */
-    private basic(email: string, password: string): string {
-        const bytes = new TextEncoder().encode(`${email}:${password}`);
-        return btoa(String.fromCharCode(...bytes));
     }
 
     /** The error interceptor has already logged HTTP errors for these public calls */
@@ -95,14 +88,18 @@ export class AuthApiService {
             switch (classify(error)) {
                 case 'bad_request':
                 case 'unauthorized':
-                case 'forbidden':
+                case 'forbidden': {
                     return new AuthError('wrong_credentials');
-                case 'account_locked':
+                }
+                case 'account_locked': {
                     return new AuthError('account_locked');
-                case 'too_many_requests':
+                }
+                case 'too_many_requests': {
                     return new AuthError('too_many_requests');
-                default:
+                }
+                default: {
                     return new AuthError('server_error');
+                }
             }
         }
 
@@ -111,18 +108,24 @@ export class AuthApiService {
     }
 
     private toRegisterError(error: unknown): RegisterError {
-        if (error instanceof RequestTimeoutError) return new RegisterError('timeout');
+        if (error instanceof RequestTimeoutError) {
+            return new RegisterError('timeout');
+        }
 
         if (error instanceof HttpErrorResponse) {
             switch (classify(error)) {
-                case 'conflict':
+                case 'conflict': {
                     return new RegisterError('email_taken');
-                case 'bad_request':
+                }
+                case 'bad_request': {
                     return new RegisterError('invalid_data');
-                case 'too_many_requests':
+                }
+                case 'too_many_requests': {
                     return new RegisterError('too_many_requests');
-                default:
+                }
+                default: {
                     return new RegisterError('server_error');
+                }
             }
         }
 

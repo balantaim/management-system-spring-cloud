@@ -19,8 +19,10 @@
                     <div class="flex items-center justify-end gap-2">
                         <button type="button"
                                 class="cursor-pointer rounded-md border border-surface px-4 py-2 hover:bg-surface-100 dark:hover:bg-surface-800"
-                                (click)="ctrl.cancelEdit()">Cancel</button>
-                        <ng-container *ngComponentOutlet="ctrl.saveButton().component; inputs: ctrl.saveButton().inputs"/>
+                                (click)="ctrl.cancelEdit()">Cancel
+                        </button>
+                        <ng-container
+                                *ngComponentOutlet="ctrl.saveButton().component; inputs: ctrl.saveButton().inputs"/>
                     </div>
                 </form>
                 } @else {
@@ -42,6 +44,12 @@
                 <span class="text-sm text-muted-color">Email</span>
                 <span class="font-medium">{{ ctrl.user()?.email }}</span>
             </div>
+
+            <!-- Password -->
+            <a routerLink="/account/change-password"
+               class="inline-flex items-center gap-2 self-start text-primary hover:underline">
+                Change password
+            </a>
 
         </div>
     </app-card>

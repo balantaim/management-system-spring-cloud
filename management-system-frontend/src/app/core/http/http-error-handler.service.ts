@@ -34,7 +34,9 @@ export class HttpErrorHandlerService {
         }
 
         // timeouts are already logged by ApiClient
-        if (error instanceof RequestTimeoutError) return;
+        if (error instanceof RequestTimeoutError) {
+            return;
+        }
 
         this.logger.error(`Unexpected error in ${target}`, error);
     }

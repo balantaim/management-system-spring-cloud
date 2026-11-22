@@ -8,7 +8,6 @@ import {Card} from "../../shared/card/card";
 @Component({
     imports: [NgComponentOutlet, RouterLink, Card],
     selector: 'app-sign-in',
-    styleUrl: './sign-in.css',
     providers: [SignInController],
     templateUrl: './sign-in.html',
 })

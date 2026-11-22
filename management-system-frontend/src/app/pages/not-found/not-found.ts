@@ -6,7 +6,6 @@ import {Card} from "../../shared/card/card";
 @Component({
     imports: [RouterLink, Card],
     selector: 'app-not-found',
-    styleUrl: './not-found.css',
     templateUrl: './not-found.html',
 })
 export class NotFound {

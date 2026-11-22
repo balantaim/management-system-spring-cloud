@@ -20,7 +20,7 @@ import {
     PASSWORD_MIN_LENGTH
 } from "../validation/auth-rules";
 
-const REGISTER_TIMEOUT_MS = 10_000;
+
 // 'small' | 'large' | undefined (default)
 const FIELD_SIZE: UiSize = undefined;
 // 'small' | 'large' | undefined (default)

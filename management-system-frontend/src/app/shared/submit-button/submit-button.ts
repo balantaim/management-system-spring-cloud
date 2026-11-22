@@ -5,7 +5,6 @@ import {Button} from "@openng/optimus-ui/button";
 @Component({
     imports: [Button],
     selector: 'app-submit-button',
-    styleUrl: './submit-button.css',
     templateUrl: './submit-button.html',
     host: {class: 'block'},
 })

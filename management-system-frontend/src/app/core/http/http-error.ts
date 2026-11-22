@@ -10,9 +10,6 @@ export type HttpErrorKind =
     | 'server'
     | 'client';
 
-export class HttpError {
-}
-
 /** The only place that knows what a status code means. Status 0 is a network failure. */
 export function classify(error: HttpErrorResponse): HttpErrorKind {
     const {status} = error;

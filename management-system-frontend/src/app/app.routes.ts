@@ -42,6 +42,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/account/account').then(m => m.Account)
     },
     {
+        path: 'account/change-password',
+        title: 'Change password',
+        canActivate: [authGuard],
+        loadComponent: () => import('./pages/change-password/change-password').then(m => m.ChangePassword),
+    },
+    {
         path: 'admin',
         title: 'Administration',
         canActivate: [authGuard, authorityGuard(AUTHORITY.admin)],

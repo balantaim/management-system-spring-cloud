@@ -14,7 +14,6 @@ const LEVELS = [
 @Component({
     imports: [],
     selector: 'app-password-strength',
-    styleUrl: './password-strength.css',
     templateUrl: './password-strength.html',
     host: {class: 'block'},
 })

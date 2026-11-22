@@ -5,7 +5,6 @@ import {AuthService} from "../../core/services/auth.service";
 @Component({
     imports: [Card],
     selector: 'app-admin',
-    styleUrl: './admin.css',
     templateUrl: './admin.html',
 })
 export class Admin {

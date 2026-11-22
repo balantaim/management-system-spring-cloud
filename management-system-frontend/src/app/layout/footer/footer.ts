@@ -5,7 +5,6 @@ import {AuthService} from "../../core/services/auth.service";
 @Component({
     imports: [RouterLink],
     selector: 'app-footer',
-    styleUrl: './footer.css',
     templateUrl: './footer.html',
 })
 export class Footer {

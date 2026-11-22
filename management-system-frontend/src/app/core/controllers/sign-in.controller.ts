@@ -26,10 +26,8 @@ import {
 import {NotificationService} from "../services/notification.service";
 
 
-const LOGIN_TIMEOUT_MS = 10_000;
 // 'small' | 'large' | undefined (default)
 const FIELD_SIZE: UiSize = undefined;
-// 'small' | 'large' | undefined (default)
 const BUTTON_SIZE: UiSize = undefined;
 
 @Injectable()

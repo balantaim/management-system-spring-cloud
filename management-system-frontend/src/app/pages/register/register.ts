@@ -8,7 +8,6 @@ import {Card} from "../../shared/card/card";
     imports: [NgComponentOutlet, RouterLink, Card],
     providers: [RegisterController],
     selector: 'app-register',
-    styleUrl: './register.css',
     templateUrl: './register.html',
 })
 export class Register {

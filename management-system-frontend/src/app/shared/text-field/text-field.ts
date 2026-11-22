@@ -9,7 +9,6 @@ import {UiSize} from "../../core/models/ui-config";
 @Component({
     imports: [FormField, FloatLabel, IconFieldModule, InputIconModule, InputText],
     selector: 'app-text-field',
-    styleUrl: './text-field.css',
     templateUrl: './text-field.html',
     host: {class: 'block'},
 })

@@ -19,13 +19,19 @@ export class UnauthorizedHandlerService {
 
     /** Resolves to true when a fresh token is available and the request can be repeated */
     async recover(req: HttpRequest<unknown>): Promise<boolean> {
-        if (this.auth.isLoggedIn()) this.loggedOutNotified = false;
+        if (this.auth.isLoggedIn()) {
+            this.loggedOutNotified = false;
+        }
 
         const alreadyRetried = req.context.get(IS_RETRY);
-        if (!alreadyRetried && (await this.auth.refresh())) return true;
+        if (!alreadyRetried && (await this.auth.refresh())) {
+            return true;
+        }
 
         // a fresh token was rejected too, so it is not usable
-        if (alreadyRetried) this.auth.logout();
+        if (alreadyRetried) {
+            this.auth.logout();
+        }
 
         if (this.auth.isLoggedIn()) {
             // the refresh failed only because the server could not be reached; the user stays logged in

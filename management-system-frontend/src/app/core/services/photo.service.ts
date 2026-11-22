@@ -4,6 +4,8 @@ import {Photo} from "../models/photo";
 
 export const PLACEHOLDER_IMAGE = '/images/placeholder.svg';
 
+
+/** Replace with resources from the server */
 const DEMO_PHOTOS: Photo[] = [
     {
         id: 'alpine-dawn', title: 'Alpine Dawn', tag: 'Nature', date: '2025-03-14',

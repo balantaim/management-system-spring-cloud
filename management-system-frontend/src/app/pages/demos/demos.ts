@@ -9,7 +9,6 @@ import {LgGalleryComponent} from "@lightgallery/angular";
     imports: [DatePipe, LgGalleryComponent],
     providers: [DemosController],
     selector: 'app-demo',
-    styleUrl: './demos.css',
     templateUrl: './demos.html',
 })
 export class Demos {

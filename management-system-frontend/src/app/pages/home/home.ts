@@ -6,7 +6,6 @@ import {RouterLink} from "@angular/router";
     imports: [RouterLink],
     providers: [HomeController],
     selector: 'app-home',
-    styleUrl: './home.css',
     templateUrl: './home.html',
 })
 export class Home {

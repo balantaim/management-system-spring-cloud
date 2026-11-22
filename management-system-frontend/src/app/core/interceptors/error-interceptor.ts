@@ -1,7 +1,7 @@
 import {HttpErrorResponse, HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest} from '@angular/common/http';
 import {inject} from "@angular/core";
 import {from, lastValueFrom} from "rxjs";
-import {IS_RETRY, PUBLIC_REQUEST} from "../http/http-tokens";
+import {IS_RETRY, LOCAL_ERRORS, PUBLIC_REQUEST} from "../http/http-tokens";
 import {classify} from "../http/http-error";
 import {HttpErrorHandlerService} from "../http/http-error-handler.service";
 import {UnauthorizedHandlerService} from "../http/unauthorized-handler.service";
@@ -25,7 +25,9 @@ async function send(req: HttpRequest<unknown>, next: HttpHandlerFn, handlers: Ha
     try {
         return await lastValueFrom(next(req));
     } catch (error) {
-        if (!(error instanceof HttpErrorResponse)) throw error;
+        if (!(error instanceof HttpErrorResponse)) {
+            throw error;
+        }
 
         // login and refresh: the caller decides what the user sees
         if (req.context.get(PUBLIC_REQUEST)) {
@@ -39,6 +41,11 @@ async function send(req: HttpRequest<unknown>, next: HttpHandlerFn, handlers: Ha
                 // the repeated request passes through the other interceptors again and gets the new token
                 return send(req.clone({context: req.context.set(IS_RETRY, true)}), next, handlers);
             }
+            throw error;
+        }
+        // the caller explains the error to the user itself
+        if (req.context.get(LOCAL_ERRORS)) {
+            handlers.errors.log(error, req);
             throw error;
         }
 

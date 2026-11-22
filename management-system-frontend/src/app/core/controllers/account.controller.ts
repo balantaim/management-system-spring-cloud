@@ -24,12 +24,12 @@ export class AccountController {
     readonly user = this.auth.user;
     readonly editing = signal(false);
 
-    private readonly model = signal({ fullName: '' });
+    private readonly model = signal({fullName: ''});
 
     readonly form = form(this.model, (path) => {
-        required(path.fullName, { message: 'Full name is required' });
-        minLength(path.fullName, FULL_NAME_MIN_LENGTH, { message: `At least ${FULL_NAME_MIN_LENGTH} characters` });
-        maxLength(path.fullName, FULL_NAME_MAX_LENGTH, { message: `At most ${FULL_NAME_MAX_LENGTH} characters` });
+        required(path.fullName, {message: 'Full name is required'});
+        minLength(path.fullName, FULL_NAME_MIN_LENGTH, {message: `At least ${FULL_NAME_MIN_LENGTH} characters`});
+        maxLength(path.fullName, FULL_NAME_MAX_LENGTH, {message: `At most ${FULL_NAME_MAX_LENGTH} characters`});
         pattern(path.fullName, FULL_NAME_PATTERN, {
             message: 'Only letters, spaces, hyphens and apostrophes are allowed',
         });
@@ -69,7 +69,7 @@ export class AccountController {
     }));
 
     startEdit(): void {
-        this.model.set({ fullName: this.auth.user()?.fullName ?? '' });
+        this.model.set({fullName: this.auth.user()?.fullName ?? ''});
         this.editing.set(true);
     }
 

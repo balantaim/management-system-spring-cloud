@@ -18,7 +18,6 @@ let nextId = 0;
 @Component({
     imports: [],
     selector: 'app-dropdown',
-    styleUrl: './dropdown.css',
     templateUrl: './dropdown.html',
     host: {
         class: 'relative inline-block',

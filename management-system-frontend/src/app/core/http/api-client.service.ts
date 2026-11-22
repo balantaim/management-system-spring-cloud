@@ -2,7 +2,7 @@ import {inject, Service} from '@angular/core';
 import {Observable} from "rxjs";
 import {HttpClient, HttpContext, HttpResponse} from "@angular/common/http";
 import {LoggerService} from "../services/logger.service";
-import {PUBLIC_REQUEST} from "./http-tokens";
+import {LOCAL_ERRORS, PUBLIC_REQUEST} from "./http-tokens";
 import {environment} from "../../../environments/environment";
 
 
@@ -16,10 +16,23 @@ export class RequestTimeoutError extends Error {
 }
 
 export interface ApiRequestOptions {
-    /** No Bearer header, no token refresh, no global error toast (login, refresh) */
+    /**
+     * Defaults to true when the request brings its own Authorization header.
+     */
     public?: boolean;
+    /** The caller explains errors to the user itself, so the error interceptor only logs them */
+    localErrors?: boolean;
     timeoutMs?: number;
+    /** Extra headers, for example { Authorization: basicAuthHeader(email, password) } */
     headers?: Record<string, string>;
+}
+
+/** Header names are case-insensitive, so "authorization" counts too */
+function hasAuthorizationHeader(headers: Record<string, string> | undefined): boolean {
+    if (headers === undefined) {
+        return false;
+    }
+    return Object.keys(headers).some((name) => name.toLowerCase() === 'authorization');
 }
 
 @Service()
@@ -50,7 +63,13 @@ export class ApiClientService {
         body: unknown,
         options: ApiRequestOptions = {},
     ): Promise<HttpResponse<T>> {
-        const context = new HttpContext().set(PUBLIC_REQUEST, options.public ?? false);
+        // a request with its own Authorization header (Basic) manages its own authentication
+        const ownsAuthorization = hasAuthorizationHeader(options.headers);
+
+        const context = new HttpContext()
+            .set(PUBLIC_REQUEST, options.public ?? ownsAuthorization)
+            .set(LOCAL_ERRORS, options.localErrors ?? false);
+
         const source = this.http.request<T>(method, `${environment.apiUrl}${path}`, {
             body,
             headers: options.headers,
@@ -76,7 +95,8 @@ export class ApiClientService {
             });
 
             timer = setTimeout(() => {
-                subscription.unsubscribe(); // cancels the HTTP request
+                // cancels the HTTP request
+                subscription.unsubscribe();
                 this.logger.warn(`${label} timed out after ${timeoutMs} ms`);
                 reject(new RequestTimeoutError());
             }, timeoutMs);

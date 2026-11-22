@@ -1,8 +1,5 @@
 import {Type} from '@angular/core';
 
-export interface UiConfig {
-
-}
 
 export type UiSize = 'small' | 'large' | undefined;
 
