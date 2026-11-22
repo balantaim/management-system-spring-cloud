@@ -8,10 +8,10 @@ import {NO_PERMISSION_MESSAGE} from "../models/auth-result";
 export const authorityGuard = (authority: string): CanActivateFn => () => {
     const auth = inject(AuthService);
     const router = inject(Router);
-    const notify = inject(NotificationService);
 
-    if (auth.hasAuthority(authority)) return true;
+    if (auth.hasAuthority(authority)) {
+        return true;
+    }
 
-    notify.warn(NO_PERMISSION_MESSAGE);
     return router.createUrlTree(['/']);
 };

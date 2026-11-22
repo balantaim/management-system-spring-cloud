@@ -25,7 +25,7 @@ export class HeaderController {
             items.push({label: 'Gallery', route: '/gallery', icon: 'pi pi-image'});
         }
 
-        items.push({label: 'Demo', route: '/demos', icon: 'pi pi-th-large'});
+        items.push({label: 'Demos', route: '/demos', icon: 'pi pi-th-large'});
 
         if (!this.auth.isLoggedIn()) {
             items.push({label: 'Sign in', route: '/sign-in', icon: 'pi pi-sign-in'});

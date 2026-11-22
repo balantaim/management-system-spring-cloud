@@ -1,1 +1,122 @@
-<p>home works!</p>
+<div class="flex flex-col gap-20 py-6">
+
+    <!-- Hero -->
+    <section class="flex flex-col items-center gap-6 py-10 text-center">
+        <span class="rounded-full bg-surface-100 px-4 py-1 text-sm text-muted-color dark:bg-surface-800">Image storage platform</span>
+        <h1 class="max-w-3xl text-4xl font-bold tracking-tight md:text-5xl">Store, edit and deliver your images in one place</h1>
+        <p class="max-w-2xl text-lg text-muted-color">
+            Management System keeps your pictures safe and ready to use. Edit them in the browser,
+            convert them to any popular format, and stamp them with your logo or watermark.
+        </p>
+        <div class="mt-2 flex flex-wrap justify-center gap-3">
+            <a routerLink="/demos"
+               class="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 font-medium text-white hover:opacity-90">
+                <i class="pi pi-images"></i>Explore the demo gallery
+            </a>
+            @if (!ctrl.isLoggedIn()) {
+            <a routerLink="/register"
+               class="inline-flex items-center gap-2 rounded-md border border-surface px-5 py-3 font-medium hover:bg-surface-100 dark:hover:bg-surface-800">
+                <i class="pi pi-user-plus"></i>Create an account
+            </a>
+            }
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="flex flex-col gap-8"
+             aria-labelledby="features-title">
+        <div class="text-center">
+            <h2 id="features-title"
+                class="text-3xl font-semibold">Everything your pictures need</h2>
+            <p class="mt-2 text-muted-color">Storage, editing, conversion and branding, all in one tool.</p>
+        </div>
+
+        <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            @for (feature of ctrl.features; track feature.title) {
+            <li class="flex flex-col gap-3 rounded-xl border border-surface bg-surface-0 p-6 dark:bg-surface-800">
+          <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-surface-100 text-xl text-primary dark:bg-surface-700">
+            <i [class]="feature.icon"></i>
+          </span>
+                <h3 class="text-lg font-semibold">{{ feature.title }}</h3>
+                <p class="text-muted-color">{{ feature.description }}</p>
+            </li>
+            }
+        </ul>
+    </section>
+
+    <!-- How it works -->
+    <section class="flex flex-col gap-8"
+             aria-labelledby="steps-title">
+        <div class="text-center">
+            <h2 id="steps-title"
+                class="text-3xl font-semibold">How it works</h2>
+            <p class="mt-2 text-muted-color">From upload to delivery in three simple steps.</p>
+        </div>
+
+        <ol class="grid grid-cols-1 gap-8 md:grid-cols-3">
+            @for (step of ctrl.steps; track step.title; let i = $index) {
+            <li class="flex flex-col items-center gap-3 text-center">
+                <span class="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-semibold text-white">{{ i + 1 }}</span>
+                <h3 class="text-lg font-semibold">{{ step.title }}</h3>
+                <p class="max-w-xs text-muted-color">{{ step.description }}</p>
+            </li>
+            }
+        </ol>
+    </section>
+
+    <!-- Demo gallery call to action -->
+    <section class="flex flex-col items-center gap-4 rounded-xl bg-surface-100 px-6 py-12 text-center dark:bg-surface-800"
+             aria-labelledby="demo-title">
+        <h2 id="demo-title"
+            class="text-3xl font-semibold">See it in action</h2>
+        <p class="max-w-xl text-muted-color">
+            Browse our demo pictures, sort them by date, name, type or tag, and open any of them in the full-screen viewer.
+        </p>
+        <a routerLink="/demos"
+           class="mt-2 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 font-medium text-white hover:opacity-90">
+            <i class="pi pi-images"></i>Open the demo gallery
+        </a>
+    </section>
+
+    <!-- About the company -->
+    <section class="flex flex-col gap-8"
+             aria-labelledby="about-title">
+        <div class="text-center">
+            <h2 id="about-title"
+                class="text-3xl font-semibold">About Management System</h2>
+            <p class="mx-auto mt-2 max-w-2xl text-muted-color">
+                We are a small team of designers and engineers from Sofia who believe image storage should be simple,
+                fast and private. Since 2019 we have helped photographers, online shops and agencies keep their pictures organized.
+            </p>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            @for (stat of ctrl.stats; track stat.label) {
+            <div class="rounded-xl border border-surface bg-surface-0 p-6 text-center dark:bg-surface-800">
+                <dt class="text-sm text-muted-color">{{ stat.label }}</dt>
+                <dd class="mt-1 text-3xl font-bold text-primary">{{ stat.value }}</dd>
+            </div>
+            }
+        </dl>
+
+        <ul class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            @for (value of ctrl.values; track value.title) {
+            <li class="flex flex-col gap-2 rounded-xl border border-surface bg-surface-0 p-6 dark:bg-surface-800">
+                <h3 class="text-lg font-semibold">{{ value.title }}</h3>
+                <p class="text-muted-color">{{ value.description }}</p>
+            </li>
+            }
+        </ul>
+
+        <p class="text-center text-muted-color">
+            Questions? Write to us at
+            <a href="mailto:management-system@support.com"
+               class="text-primary underline">management-system@support.com</a>.
+        </p>
+    </section>
+
+    <p class="text-center text-xs text-muted-color">
+        Management System is a demo project. All company information, figures and features on this page are fictional.
+    </p>
+
+</div>

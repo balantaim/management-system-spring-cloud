@@ -48,7 +48,9 @@ export class HttpErrorHandlerService {
             this.notifications.warn(AUTH_MESSAGES.timeout);
             return;
         }
-        if (!(error instanceof HttpErrorResponse)) return;
+        if (!(error instanceof HttpErrorResponse)) {
+            return;
+        }
 
         switch (classify(error)) {
             case 'server':
