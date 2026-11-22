@@ -1,16 +1,48 @@
 <section class="flex min-h-[60vh] items-center justify-center py-10">
     <app-card title="Account">
-        @if (user(); as u) {
-        <dl class="flex flex-col gap-4">
-            <div>
-                <dt class="text-sm text-muted-color">Full name</dt>
-                <dd class="font-medium">{{ u.fullName }}</dd>
+        <div class="flex flex-col gap-6">
+
+            <!-- Full name -->
+            <div class="flex flex-col gap-2">
+                <span class="text-sm text-muted-color">Full name</span>
+
+                @if (ctrl.editing()) {
+                <form novalidate
+                      class="flex flex-col gap-4"
+                      (submit)="$event.preventDefault(); ctrl.onSubmit()"
+                      (keydown.escape)="ctrl.cancelEdit()">
+
+                    @for (item of ctrl.fields; track item.id) {
+                    <ng-container *ngComponentOutlet="item.component; inputs: item.inputs"/>
+                    }
+
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button"
+                                class="cursor-pointer rounded-md border border-surface px-4 py-2 hover:bg-surface-100 dark:hover:bg-surface-800"
+                                (click)="ctrl.cancelEdit()">Cancel</button>
+                        <ng-container *ngComponentOutlet="ctrl.saveButton().component; inputs: ctrl.saveButton().inputs"/>
+                    </div>
+                </form>
+                } @else {
+                <div class="flex items-center justify-between gap-2">
+                    <span class="font-medium">{{ ctrl.user()?.fullName }}</span>
+                    <button type="button"
+                            class="cursor-pointer rounded-md p-2 text-muted-color hover:bg-surface-100 hover:text-primary dark:hover:bg-surface-800"
+                            aria-label="Edit full name"
+                            title="Edit full name"
+                            (click)="ctrl.startEdit()">
+                        <i class="pi pi-pencil"></i>
+                    </button>
+                </div>
+                }
             </div>
-            <div>
-                <dt class="text-sm text-muted-color">Email</dt>
-                <dd class="font-medium">{{ u.email }}</dd>
+
+            <!-- Email -->
+            <div class="flex flex-col gap-1">
+                <span class="text-sm text-muted-color">Email</span>
+                <span class="font-medium">{{ ctrl.user()?.email }}</span>
             </div>
-        </dl>
-        }
+
+        </div>
     </app-card>
 </section>

@@ -17,11 +17,13 @@ import {AUTHORITY} from "../models/authority";
 import {AuthApiService} from "./auth-api.service";
 import {TokenStorageService} from "./token-storage.service";
 import {LoggerService} from "./logger.service";
+import {UserApiService} from "./user-api.service";
 
 @Service()
 export class AuthService {
 
     private readonly api = inject(AuthApiService);
+    private readonly userApi = inject(UserApiService);
     private readonly storage = inject(TokenStorageService);
     private readonly logger = inject(LoggerService);
 
@@ -52,10 +54,15 @@ export class AuthService {
         try {
             const response = await this.api.login({email, password: request.password});
             this.storage.saveTokens(response.tokens, response.userId);
-            this.setUser(response.tokens.access_token, {email, fullName: this.nameFromEmail(email)});
+            const fullName = await this.loadFullName(email);
+            this.setUser(response.tokens.access_token, {email, fullName});
+
             return {status: 'success', message: AUTH_MESSAGES.success};
         } catch (error) {
-            if (!(error instanceof AuthError)) this.logger.error('Unexpected login error', error);
+            if (!(error instanceof AuthError)) {
+                this.logger.error('Unexpected login error', error);
+            }
+
             const status: AuthStatus = error instanceof AuthError ? error.status : 'server_error';
             return {status, message: AUTH_MESSAGES[status]};
         }
@@ -102,9 +109,41 @@ export class AuthService {
             });
             return {status: 'success', message: REGISTER_MESSAGES.success};
         } catch (error) {
-            if (!(error instanceof RegisterError)) this.logger.error('Unexpected register error', error);
+            if (!(error instanceof RegisterError)) {
+                this.logger.error('Unexpected register error', error);
+            }
+
             const status: RegisterStatus = error instanceof RegisterError ? error.status : 'server_error';
             return {status, message: REGISTER_MESSAGES[status]};
+        }
+    }
+
+    /** Updates the name in memory and in storage, so the account page and the header change at once */
+    setFullName(fullName: string): void {
+        const user = this.currentUser();
+
+        if (user === null) {
+            return;
+        }
+
+        const updated: AuthUser = {...user, fullName};
+        this.storage.saveUser(updated);
+        this.currentUser.set(updated);
+    }
+
+    /** The name stored on the server; the email-derived name is used when it can't be loaded */
+    private async loadFullName(email: string): Promise<string> {
+        const userId = this.storage.userId;
+
+        if (userId === null || userId === '') {
+            this.logger.warn('No User-Id stored, the name is derived from the email');
+            return this.nameFromEmail(email);
+        }
+
+        try {
+            return await this.userApi.getFullName(userId);
+        } catch {
+            return this.nameFromEmail(email);
         }
     }
 
