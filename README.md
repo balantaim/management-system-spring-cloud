@@ -1,6 +1,8 @@
-# Management System - 8 projects in 1 project
+# Management System - 8 projects in 1
 
 [License: Apache 2.0](LICENSE)
+
+![Manage system architecture](images/management_system_architecture.svg)
 
 ## Description
 
@@ -41,11 +43,9 @@ providing routing, load balancing, and centralized request handling.
 - Redis RateLimiter for the API Gateway
 - Decoupled and scalable microservice design
 
-**Software Architecture:** Microservice architecture with layered design, organized and packaged by feature.
-
 ## Software and Requirements
 
-Tools/libraries: Java, Spring (Cloud, Config Server, Security, JPA, RestClient, API Gateway), Maven, Docker, RabbitMQ, Redis, Kafka, H2, PostgreSQL, Lombok, git
+Tools/libraries: Java, Spring (Cloud, Config Server, Eureka, Security, JPA, RestClient, API Gateway), Angular, TS, Tailwind, Optimus UI, Flatlaf, Maven, Docker, RabbitMQ, Redis, Kafka, H2, PostgreSQL, Lombok, git
 
 Requirements: Java 21+, Docker, git
 
@@ -63,8 +63,8 @@ Supported implementations:
 
 Supported implementations:
 
-- [ ] Web frontend
-- [x] Desktop client (Java, Swing, Flatlaf and MigLayout)
+- [x] Web frontend (Angular, TS, Tailwind, Optimus UI)
+- [x] Desktop client (Micronaut, Java, Swing, Flatlaf, MigLayout)
 - [x] Postman as UI client
 - [ ] Mobile application
 - [ ] OpenAPI/Swagger
@@ -108,6 +108,24 @@ Supported implementations:
 5. Start microservices (Users, Analytics, Image creator)
 6. Start API Gateway
 7. User UI: Postman, Web frontend, Desktop Client
+
+### Modules
+
+- management-system-analytics: `MS Spring`
+
+- management-system-api-gateway: `Spring`
+
+- management-system-config-server: `Spring`
+
+- management-system-desktop-client: `Micronaut`
+
+- management-system-eureka-discovery: `Spring`
+
+- management-system-frontend: `Angular`
+
+- management-system-image-creator: `MS Spring`
+
+- management-system-users: `MS Spring`
 
 ### Postman's resources
 

@@ -3,12 +3,12 @@
         <div class="flex flex-col gap-6">
 
             <!-- Full name -->
-            <div class="flex flex-col gap-2">
+            <div class="flex flex-col gap-1">
                 <span class="text-sm text-muted-color">Full name</span>
 
                 @if (ctrl.editing()) {
                 <form novalidate
-                      class="flex flex-col gap-4"
+                      class="flex flex-col gap-4 pt-1"
                       (submit)="$event.preventDefault(); ctrl.onSubmit()"
                       (keydown.escape)="ctrl.cancelEdit()">
 
@@ -19,17 +19,15 @@
                     <div class="flex items-center justify-end gap-2">
                         <button type="button"
                                 class="cursor-pointer rounded-md border border-surface px-4 py-2 hover:bg-surface-100 dark:hover:bg-surface-800"
-                                (click)="ctrl.cancelEdit()">Cancel
-                        </button>
-                        <ng-container
-                                *ngComponentOutlet="ctrl.saveButton().component; inputs: ctrl.saveButton().inputs"/>
+                                (click)="ctrl.cancelEdit()">Cancel</button>
+                        <ng-container *ngComponentOutlet="ctrl.saveButton().component; inputs: ctrl.saveButton().inputs"/>
                     </div>
                 </form>
                 } @else {
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex min-h-9 items-center justify-between gap-2">
                     <span class="font-medium">{{ ctrl.user()?.fullName }}</span>
                     <button type="button"
-                            class="cursor-pointer rounded-md p-2 text-muted-color hover:bg-surface-100 hover:text-primary dark:hover:bg-surface-800"
+                            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-muted-color hover:bg-surface-100 hover:text-primary dark:hover:bg-surface-800"
                             aria-label="Edit full name"
                             title="Edit full name"
                             (click)="ctrl.startEdit()">
@@ -42,14 +40,19 @@
             <!-- Email -->
             <div class="flex flex-col gap-1">
                 <span class="text-sm text-muted-color">Email</span>
-                <span class="font-medium">{{ ctrl.user()?.email }}</span>
+                <div class="flex min-h-9 items-center">
+                    <span class="font-medium">{{ ctrl.user()?.email }}</span>
+                </div>
             </div>
 
-            <!-- Password -->
-            <a routerLink="/account/change-password"
-               class="inline-flex items-center gap-2 self-start text-primary hover:underline">
-                Change password
-            </a>
+            <!-- Security -->
+            <div class="flex flex-col gap-1">
+                <span class="text-sm text-muted-color">Security</span>
+                <div class="flex min-h-9 items-center">
+                    <a routerLink="/account/change-password"
+                       class="font-medium text-primary hover:underline">Change password</a>
+                </div>
+            </div>
 
         </div>
     </app-card>
