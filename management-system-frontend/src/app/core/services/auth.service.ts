@@ -38,14 +38,16 @@ export class AuthService {
         const token = this.accessToken();
         return token ? readAuthorities(token) : [];
     });
-    readonly isAdmin = computed(() => this.authorities().includes(AUTHORITY.admin));
-    readonly isCustomer = computed(() => this.authorities().includes(AUTHORITY.customer));
+    readonly isAdmin = computed(() => this.hasAuthority(AUTHORITY.admin));
+    readonly isCustomer = computed(() => this.hasAuthority(AUTHORITY.customer));
 
     /** Shared by all callers, so several expired requests trigger only one refresh */
     private refreshing: Promise<boolean> | null = null;
 
+    /** Accepts "ROLE_ADMIN" and "ADMIN": Spring adds the ROLE_ prefix, Quarkus does not */
     hasAuthority(authority: string): boolean {
-        return this.authorities().includes(authority);
+        const granted = this.authorities();
+        return granted.includes(authority) || granted.includes(`ROLE_${authority}`);
     }
 
     /** Never throws: every outcome is an AuthResult with the text to show */

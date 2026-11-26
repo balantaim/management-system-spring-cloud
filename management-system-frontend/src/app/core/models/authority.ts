@@ -1,4 +1,4 @@
 export const AUTHORITY = {
-    admin: 'ROLE_ADMIN',
-    customer: 'ROLE_CUSTOMER',
+    admin: 'ADMIN',
+    customer: 'CUSTOMER',
 } as const;
