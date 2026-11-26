@@ -3,5 +3,6 @@ export const environment = {
     language: 'en',
     apiUrl: 'https://iu10o0kd58.execute-api.eu-north-1.amazonaws.com',
     clientPlatformId: '1000',
-    logLevel: 'error'
+    logLevel: 'error',
+    messageDuration: 4000
 };

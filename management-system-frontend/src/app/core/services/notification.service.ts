@@ -1,9 +1,9 @@
 import {inject, Service} from '@angular/core';
 import {MessageService} from "@openng/optimus-ui/api";
+import {environment} from "../../../environments/environment";
 
 
 type Severity = 'success' | 'info' | 'warn' | 'error';
-const LIFE_MS = 5000;
 
 @Service()
 export class NotificationService {
@@ -27,7 +27,7 @@ export class NotificationService {
     }
 
     private show(severity: Severity, summary: string, detail?: string): void {
-        this.messages.add({severity, summary, detail, life: LIFE_MS});
+        this.messages.add({severity, summary, detail, life: environment.messageDuration});
     }
 
 }

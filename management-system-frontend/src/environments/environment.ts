@@ -3,5 +3,6 @@ export const environment = {
     language: 'en',
     apiUrl: 'http://localhost:5000',
     clientPlatformId: '1000',
-    logLevel: 'debug'
+    logLevel: 'debug',
+    messageDuration: 3000
 };
