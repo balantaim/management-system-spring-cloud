@@ -8,7 +8,7 @@ The Management System Web Frontend is responsible for providing a user-friendly 
 
 **Requirements:** Node.js v24.16.0 or higher, any browser
 
-**Tools/libraries:** Angular, TypeScript, Vitest, Tailwind
+**Tools/libraries:** Angular, TypeScript, Vitest, Tailwind, lightGallery, Optimus UI
 
 ## Set up the project
 

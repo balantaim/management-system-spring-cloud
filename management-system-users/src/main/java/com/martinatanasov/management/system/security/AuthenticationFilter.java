@@ -93,7 +93,7 @@ class AuthenticationFilter extends UsernamePasswordAuthenticationFilter {
             @NonNull FilterChain chain,
             Authentication authResult) throws IOException {
         //Get username
-        String username = ((User) authResult.getPrincipal()).getUsername();
+        String username = ((User) Objects.requireNonNull(authResult.getPrincipal())).getUsername();
         //Get user credentials
         UserDetailsDto userDetailsDto = userService.findByEmailAndFullEnabled(username);
         //Create subject userId
