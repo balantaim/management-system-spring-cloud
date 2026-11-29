@@ -6,7 +6,9 @@ export const environment = {
     logLevel: 'error',
     messageDuration: 4000,
     // 'small' | 'large' | undefined (the default size)
-    fieldSize: 'small',
+    fieldSize: undefined,
     // 'small' | 'large' | undefined (the default size)
-    buttonSize: undefined
+    buttonSize: undefined,
+    basePageSize: 24,
+    maxPageSize: 60
 };

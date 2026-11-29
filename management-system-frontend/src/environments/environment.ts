@@ -8,5 +8,7 @@ export const environment = {
     // 'small' | 'large' | undefined (the default size)
     fieldSize: undefined,
     // 'small' | 'large' | undefined (the default size)
-    buttonSize: undefined
+    buttonSize: undefined,
+    basePageSize: 24,
+    maxPageSize: 60
 };

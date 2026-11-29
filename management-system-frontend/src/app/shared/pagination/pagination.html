@@ -1,0 +1,59 @@
+@if (totalItems() > 0) {
+<nav class="grid grid-cols-1 items-center justify-items-center gap-4 sm:grid-cols-[1fr_auto_1fr]"
+     [attr.aria-label]="ariaLabel()">
+
+    <p class="text-sm text-muted-color sm:justify-self-start"
+       aria-live="polite">Showing {{ firstItem() }}–{{ lastItem() }} of {{ totalItems() }}</p>
+
+    <ul class="flex items-center gap-1">
+        <li>
+            <button type="button"
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted-color disabled:cursor-not-allowed disabled:opacity-40 enabled:hover:bg-surface-100 dark:enabled:hover:bg-surface-800"
+                    aria-label="Previous page"
+                    [disabled]="current() === 1"
+                    (click)="goTo(current() - 1)">
+                <i class="pi pi-angle-left"></i>
+            </button>
+        </li>
+
+        @for (item of pages(); track $index) {
+        @if (item === gap) {
+        <li class="px-1 text-muted-color"
+            aria-hidden="true">…
+        </li>
+        } @else {
+        <li>
+            <button type="button"
+                    class="flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full px-2 text-sm"
+                    [class]="item === current()
+                      ? 'bg-primary text-white'
+                      : 'text-muted-color hover:bg-surface-100 dark:hover:bg-surface-800'"
+                    [attr.aria-label]="'Page ' + item"
+                    [attr.aria-current]="item === current() ? 'page' : null"
+                    (click)="goTo(item)">{{ item }}
+            </button>
+        </li>
+        }
+        }
+
+        <li>
+            <button type="button"
+                    class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted-color disabled:cursor-not-allowed disabled:opacity-40 enabled:hover:bg-surface-100 dark:enabled:hover:bg-surface-800"
+                    aria-label="Next page"
+                    [disabled]="current() === totalPages()"
+                    (click)="goTo(current() + 1)">
+                <i class="pi pi-angle-right"></i>
+            </button>
+        </li>
+    </ul>
+
+    <div class="sm:justify-self-end">
+        @if (sizeChoices().length > 0) {
+        <p-select ariaLabel="Items per page"
+                  [options]="sizeChoices()"
+                  [ngModel]="pageSize()"
+                  (onChange)="selectSize($event.value)"/>
+        }
+    </div>
+</nav>
+}

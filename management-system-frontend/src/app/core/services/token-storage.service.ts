@@ -4,10 +4,10 @@ import {RefreshResponse} from "../models/token-response";
 
 
 const KEYS = {
-    accessToken: 'ms.access_token',
-    refreshToken: 'ms.refresh_token',
-    userId: 'ms.user_id',
-    user: 'ms.user',
+    accessToken: 'access_token',
+    refreshToken: 'refresh_token',
+    userId: 'user_id',
+    user: 'user',
 } as const;
 
 @Service()
