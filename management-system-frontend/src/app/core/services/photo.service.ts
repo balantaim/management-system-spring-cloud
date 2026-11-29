@@ -15,6 +15,18 @@ const DEMO_PHOTOS: Photo[] = [
         id: 'sunrise', title: 'Sunrise', tag: 'Nature', date: '2026-03-14',
         src: '/user/sunrise.webp', type: 'webp', alt: 'Sunrise'
     },
+    {
+        id: 'bridge', title: 'Long bridge', tag: 'Building', date: '2025-03-14',
+        src: '/user/bridge.avif', type: 'avif', alt: 'Long bridge'
+    },
+    {
+        id: 'tree', title: 'Forest tree', tag: 'Nature', date: '2020-05-24',
+        src: '/user/forest-tree.svg', type: 'svg', alt: 'Forest tree'
+    },
+    {
+        id: 'logo', title: 'Company logo', tag: 'Logo', date: '2026-05-24',
+        src: '/user/company-logo.webp', type: 'webp', alt: 'Company log'
+    }
 ];
 
 @Service()
