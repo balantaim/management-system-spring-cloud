@@ -4,5 +4,9 @@ export const environment = {
     apiUrl: 'http://localhost:5000',
     clientPlatformId: '1000',
     logLevel: 'debug',
-    messageDuration: 3000
+    messageDuration: 3000,
+    // 'small' | 'large' | undefined (the default size)
+    fieldSize: undefined,
+    // 'small' | 'large' | undefined (the default size)
+    buttonSize: undefined
 };

@@ -2,9 +2,11 @@ import {computed, inject, Injectable, signal} from '@angular/core';
 import {AuthService} from "../services/auth.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {LoginRequest} from "../models/login-request";
-import {UiItem, UiSize} from "../models/ui-config";
+import {UiItem} from "../models/ui-config";
+import {BUTTON_SIZE, FIELD_SIZE} from "../config/ui-size"
 import {TextField} from "../../shared/text-field/text-field";
 import {SubmitButton} from "../../shared/submit-button/submit-button";
+import {NotificationService} from "../services/notification.service";
 import {
     EMAIL_MAX_LENGTH,
     HAS_LOWERCASE,
@@ -23,12 +25,7 @@ import {
     required,
     submit
 } from "@angular/forms/signals";
-import {NotificationService} from "../services/notification.service";
 
-
-// 'small' | 'large' | undefined (default)
-const FIELD_SIZE: UiSize = undefined;
-const BUTTON_SIZE: UiSize = undefined;
 
 @Injectable()
 export class SignInController {

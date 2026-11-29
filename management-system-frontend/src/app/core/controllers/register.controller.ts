@@ -1,6 +1,7 @@
 import {computed, inject, Injectable, signal} from '@angular/core';
 import {email, form, maxLength, minLength, pattern, required, submit, validate} from "@angular/forms/signals";
-import {UiItem, UiSize} from "../models/ui-config";
+import {UiItem} from "../models/ui-config";
+import {BUTTON_SIZE, FIELD_SIZE} from "../config/ui-size";
 import {TextField} from "../../shared/text-field/text-field";
 import {PasswordStrength} from "../../shared/password-strength/password-strength";
 import {SubmitButton} from "../../shared/submit-button/submit-button";
@@ -20,11 +21,6 @@ import {
     PASSWORD_MIN_LENGTH
 } from "../validation/auth-rules";
 
-
-// 'small' | 'large' | undefined (default)
-const FIELD_SIZE: UiSize = undefined;
-// 'small' | 'large' | undefined (default)
-const BUTTON_SIZE: UiSize = undefined;
 
 @Injectable()
 export class RegisterController {

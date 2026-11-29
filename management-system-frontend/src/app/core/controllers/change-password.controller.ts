@@ -1,4 +1,5 @@
-import {UiItem, UiSize} from "../models/ui-config";
+import {UiItem} from "../models/ui-config";
+import {BUTTON_SIZE, FIELD_SIZE} from "../config/ui-size";
 import {computed, inject, Injectable, signal} from "@angular/core";
 import {form, minLength, pattern, required, submit, validate} from "@angular/forms/signals";
 import {TextField} from "../../shared/text-field/text-field";
@@ -9,10 +10,6 @@ import {NotificationService} from "../services/notification.service";
 import {Router} from "@angular/router";
 import {HAS_LOWERCASE, HAS_NUMBER, HAS_SPECIAL, HAS_UPPERCASE, PASSWORD_MIN_LENGTH} from "../validation/auth-rules";
 
-
-// 'small' | 'large' | undefined (default)
-const FIELD_SIZE: UiSize = undefined;
-const BUTTON_SIZE: UiSize = undefined;
 
 @Injectable()
 export class ChangePasswordController {

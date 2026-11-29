@@ -1,5 +1,6 @@
 import {computed, inject, Service, signal} from '@angular/core';
-import {UiItem, UiSize} from "../models/ui-config";
+import {UiItem} from "../models/ui-config";
+import {BUTTON_SIZE, FIELD_SIZE} from "../config/ui-size";
 import {form, maxLength, minLength, pattern, required, submit} from "@angular/forms/signals";
 import {TextField} from "../../shared/text-field/text-field";
 import {SubmitButton} from "../../shared/submit-button/submit-button";
@@ -9,10 +10,6 @@ import {ProfileService} from "../services/profile.service";
 import {NotificationService} from "../services/notification.service";
 import {FULL_NAME_MAX_LENGTH, FULL_NAME_MIN_LENGTH, FULL_NAME_PATTERN} from "../validation/auth-rules";
 
-// 'small' | 'large' | undefined (default)
-const FIELD_SIZE: UiSize = undefined;
-// 'small' | 'large' | undefined (default)
-const BUTTON_SIZE: UiSize = undefined;
 
 @Service()
 export class AccountController {
