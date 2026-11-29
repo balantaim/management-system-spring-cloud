@@ -11,12 +11,18 @@ import {FIELD_SIZE} from "../config/ui-size";
 
 export type SortKey = 'date' | 'name' | 'tag' | 'type';
 export type SortDirection = 'asc' | 'desc';
+export type SearchField = 'name' | 'tag';
 
 interface SortOption {
     key: SortKey;
     label: string;
     icon: string;
     defaultDirection: SortDirection;
+}
+
+interface SearchFieldOption {
+    value: SearchField;
+    label: string;
 }
 
 export interface TypeOption {
@@ -30,37 +36,50 @@ export class DemosController {
     private readonly photoService = inject(PhotoService);
     private readonly pageSizes = inject(PageSizeService);
 
-    readonly sortOptions: SortOption[] = [
-        {key: 'date', label: 'Date', icon: 'pi pi-calendar', defaultDirection: 'desc'},
-        {key: 'name', label: 'Name', icon: 'pi pi-sort-alpha-down', defaultDirection: 'asc'},
-    ];
+    // ---- sorting ----
 
+    /** Only date and name are sort buttons; type and tag are filters now. Add entries here to bring sort buttons back. */
+    readonly sortOptions: SortOption[] = [
+        { key: 'date', label: 'Date', icon: 'pi pi-calendar', defaultDirection: 'desc' },
+        { key: 'name', label: 'Name', icon: 'pi pi-sort-alpha-down', defaultDirection: 'asc' },
+    ];
 
     readonly sortKey = signal<SortKey>('date');
     readonly direction = signal<SortDirection>('desc');
 
     // ---- filters ----
 
+    /** False when there are no pictures at all: the filter box is hidden then */
+    readonly hasPhotos = computed(() => this.photoService.photos().length > 0);
+
     /** The file types ticked by the user. Nothing ticked means every type is shown. */
     private readonly selectedTypes = signal<ReadonlySet<PhotoType>>(new Set());
 
-    private readonly filterModel = signal({tag: ''});
+    /** What the search box looks at; add an entry (and a case in `photos`) to search another field */
+    readonly searchFieldOptions: SearchFieldOption[] = [
+        { value: 'name', label: 'Name' },
+        { value: 'tag', label: 'Tag' },
+    ];
+
+    readonly searchField = signal<SearchField>('name');
+
+    private readonly filterModel = signal({ search: '' });
     private readonly filterForm = form(this.filterModel);
 
-    /** The tag input is loaded dynamically, like the fields of the other pages */
-    readonly tagField: UiItem = {
-        id: 'tag-filter',
+    /** The search input is loaded dynamically; its label follows the chosen field */
+    readonly searchItem = computed<UiItem>(() => ({
+        id: 'search-filter',
         component: TextField,
         inputs: {
-            field: this.filterForm.tag,
-            id: 'tag-filter',
-            label: 'Tag',
-            icon: 'pi pi-tag',
+            field: this.filterForm.search,
+            id: 'search-filter',
+            label: this.searchField() === 'name' ? 'Search by name' : 'Search by tag',
+            icon: 'pi pi-search',
             autocomplete: 'off',
             showMessages: false,
             size: FIELD_SIZE,
         },
-    };
+    }));
 
     /** Every file type that exists, with the number of pictures of that type */
     readonly typeOptions = computed<TypeOption[]>(() => {
@@ -71,7 +90,7 @@ export class DemosController {
         }
 
         return [...counts.entries()]
-            .map(([type, count]) => ({type, count}))
+            .map(([type, count]) => ({ type, count }))
             .sort((a, b) => a.type.localeCompare(b.type));
     });
 
@@ -81,9 +100,9 @@ export class DemosController {
         return new Set([...this.selectedTypes()].filter((type) => available.has(type)));
     });
 
-    private readonly tagFilter = computed(() => this.filterModel().tag.trim().toLowerCase());
+    private readonly searchText = computed(() => this.filterModel().search.trim().toLowerCase());
 
-    readonly hasActiveFilters = computed(() => this.activeTypes().size > 0 || this.tagFilter() !== '');
+    readonly hasActiveFilters = computed(() => this.activeTypes().size > 0 || this.searchText() !== '');
 
     // ---- paging ----
 
@@ -120,15 +139,17 @@ export class DemosController {
         });
     });
 
-    /** The sorted pictures that pass both filters: the ticked types and the part of a tag that was typed */
+    /** The sorted pictures that pass both filters: the ticked types, and the typed text in the chosen field */
     readonly photos = computed(() => {
         const types = this.activeTypes();
-        const tag = this.tagFilter();
+        const text = this.searchText();
+        const field = this.searchField();
 
         return this.sortedPhotos().filter((photo) => {
             const typeMatches = types.size === 0 || types.has(photo.type);
-            const tagMatches = tag === '' || photo.tag.toLowerCase().includes(tag);
-            return typeMatches && tagMatches;
+            const searched = field === 'name' ? photo.title : photo.tag;
+            const textMatches = text === '' || searched.toLowerCase().includes(text);
+            return typeMatches && textMatches;
         });
     });
 
@@ -188,7 +209,8 @@ export class DemosController {
         // any change of the filters starts again from the first page
         effect(() => {
             this.activeTypes();
-            this.tagFilter();
+            this.searchText();
+            this.searchField();
             untracked(() => this.requestedPage.set(1));
         });
     }
@@ -211,9 +233,14 @@ export class DemosController {
         });
     }
 
+    setSearchField(field: SearchField): void {
+        this.searchField.set(field);
+    }
+
+    /** Clears the ticked types and the typed text; the chosen search field stays */
     clearFilters(): void {
         this.selectedTypes.set(new Set());
-        this.filterModel.set({tag: ''});
+        this.filterModel.set({ search: '' });
     }
 
     /** The image shown in the grid: the thumb if there is one, the default picture if loading failed */

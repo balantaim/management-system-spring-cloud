@@ -2,6 +2,7 @@
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h1 class="text-2xl font-semibold">Demo gallery</h1>
 
+        @if (ctrl.hasPhotos()) {
         <div class="flex flex-col gap-2 sm:items-end">
             <div class="inline-flex overflow-hidden rounded-md border border-surface"
                  role="group"
@@ -10,8 +11,8 @@
                 <button type="button"
                         class="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm"
                         [class]="ctrl.sortKey() === option.key
-                    ? 'bg-primary text-white'
-                    : 'text-muted-color hover:bg-surface-100 dark:hover:bg-surface-800'"
+                      ? 'bg-primary text-white'
+                      : 'text-muted-color hover:bg-surface-100 dark:hover:bg-surface-800'"
                         [attr.aria-pressed]="ctrl.sortKey() === option.key"
                         (click)="ctrl.sortBy(option.key)">
                     <i [class]="option.icon"></i>{{ option.label }}
@@ -24,9 +25,10 @@
             <p class="text-xs text-muted-color"
                aria-live="polite">{{ ctrl.sortSummary() }}</p>
         </div>
+        }
     </div>
 
-    <!-- Filters -->
+    @if (ctrl.hasPhotos()) {
     <div class="flex flex-col gap-4 rounded-lg border border-surface p-4 md:flex-row md:items-start md:justify-between">
         <fieldset class="flex flex-col">
             <legend class="mb-2 text-sm font-medium">File type</legend>
@@ -44,18 +46,39 @@
             </div>
         </fieldset>
 
-        <div class="flex w-full flex-col gap-2 md:w-72">
-            <ng-container *ngComponentOutlet="ctrl.tagField.component; inputs: ctrl.tagField.inputs"/>
+        <div class="flex w-full flex-col gap-3 md:w-80">
+            <ng-container *ngComponentOutlet="ctrl.searchItem().component; inputs: ctrl.searchItem().inputs"/>
 
-            @if (ctrl.hasActiveFilters()) {
-            <button type="button"
-                    class="inline-flex cursor-pointer items-center gap-2 self-end text-sm text-primary hover:underline"
-                    (click)="ctrl.clearFilters()">
-                <i class="pi pi-filter-slash"></i>Clear filters
-            </button>
-            }
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-4"
+                     role="radiogroup"
+                     aria-label="Search in">
+            <span class="text-sm text-muted-color"
+                  aria-hidden="true">Search in</span>
+                    @for (option of ctrl.searchFieldOptions; track option.value) {
+                    <label class="inline-flex cursor-pointer items-center gap-1.5 text-sm">
+                        <input type="radio"
+                               name="search-field"
+                               class="h-4 w-4 cursor-pointer accent-primary"
+                               [value]="option.value"
+                               [checked]="ctrl.searchField() === option.value"
+                               (change)="ctrl.setSearchField(option.value)"/>
+                        {{ option.label }}
+                    </label>
+                    }
+                </div>
+
+                @if (ctrl.hasActiveFilters()) {
+                <button type="button"
+                        class="inline-flex cursor-pointer items-center gap-2 text-sm text-primary hover:underline"
+                        (click)="ctrl.clearFilters()">
+                    <i class="pi pi-filter-slash"></i>Clear filters
+                </button>
+                }
+            </div>
         </div>
     </div>
+    }
 
     <lg-gallery #lg="lgGallery"
                 licenseKey="0000-0000-000-0000"
