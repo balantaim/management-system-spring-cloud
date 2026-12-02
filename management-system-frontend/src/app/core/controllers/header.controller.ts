@@ -22,6 +22,7 @@ export class HeaderController {
         const items: NavItem[] = [{label: 'Home', route: '/', icon: 'pi pi-home'}];
 
         if (this.auth.isCustomer()) {
+            items.push({ label: 'Add image', route: '/gallery/create', icon: 'pi pi-upload' });
             items.push({label: 'Gallery', route: '/gallery', icon: 'pi pi-image'});
         }
 

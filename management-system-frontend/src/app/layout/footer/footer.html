@@ -26,6 +26,10 @@
                     </li>
                     @if (auth.isLoggedIn()) {
                     <li>
+                        <a routerLink="/gallery/create"
+                           class="text-muted-color hover:text-primary">Add image</a>
+                    </li>
+                    <li>
                         <a routerLink="/gallery"
                            class="text-muted-color hover:text-primary">Gallery</a>
                     </li>

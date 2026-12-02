@@ -1,3 +1,9 @@
 <app-photo-gallery [title]="ctrl.title"
                    [photos]="ctrl.photos()"
-                   [emptyText]="ctrl.emptyText"/>
+                   [emptyText]="ctrl.emptyText">
+    <a galleryActions
+       routerLink="/gallery/create"
+       class="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 font-medium text-white hover:opacity-90">
+        <i class="pi pi-upload"></i>Add image
+    </a>
+</app-photo-gallery>

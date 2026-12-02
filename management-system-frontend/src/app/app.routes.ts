@@ -36,6 +36,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/gallery-page/gallery-page').then(m => m.GalleryPage)
     },
     {
+        path: 'gallery/create',
+        title: 'Add image',
+        canActivate: [authorityGuard(AUTHORITY.customer)],
+        loadComponent: () => import('./pages/image-create/image-create').then(m => m.ImageCreate),
+    },
+    {
         path: 'account',
         title: 'Account',
         canActivate: [authGuard],

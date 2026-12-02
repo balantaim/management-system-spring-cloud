@@ -1,0 +1,118 @@
+<section class="mx-auto flex max-w-6xl flex-col gap-6 py-6">
+    <div class="flex items-center gap-3">
+        <a routerLink="/gallery"
+           class="flex h-9 w-9 items-center justify-center rounded-full text-muted-color hover:bg-surface-100 hover:text-primary dark:hover:bg-surface-800"
+           aria-label="Back to gallery"
+           title="Back to gallery">
+            <i class="pi pi-arrow-left"></i>
+        </a>
+        <h1 class="text-2xl font-semibold">Add image</h1>
+    </div>
+
+    @if (ctrl.source(); as image) {
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_20rem]">
+
+        <!-- Editor window -->
+        <div class="h-[60vh] min-h-96 overflow-hidden rounded-lg border border-surface bg-surface-100 dark:bg-surface-800">
+            <app-image-cropper [src]="image.dataUrl"
+                               [alt]="image.name"
+                               [aspectRatio]="ctrl.aspect().ratio"/>
+        </div>
+
+        <!-- Side menu -->
+        <aside class="flex flex-col gap-6 rounded-lg border border-surface p-4"
+               aria-label="Image options">
+
+            <div class="flex flex-col gap-1">
+                <p class="truncate font-medium"
+                   [title]="image.name">{{ image.name }}</p>
+                <p class="text-sm text-muted-color">{{ ctrl.formatLabel() }} · {{ ctrl.sizeLabel() }}</p>
+                <button type="button"
+                        class="inline-flex cursor-pointer items-center gap-2 self-start text-sm text-primary hover:underline"
+                        (click)="ctrl.clear()">
+                    <i class="pi pi-refresh"></i>Choose another image
+                </button>
+            </div>
+
+            <!-- Crop -->
+            <section class="flex flex-col gap-3"
+                     aria-labelledby="crop-title">
+                <p id="crop-title"
+                   class="flex items-center gap-2 text-lg font-medium">
+                    <i class="pi pi-sliders-h"></i>Crop
+                </p>
+                <div class="flex flex-wrap gap-2"
+                     role="group"
+                     aria-label="Crop shape">
+                    @for (option of ctrl.aspectOptions; track option.id) {
+                    <button type="button"
+                            class="cursor-pointer rounded-md border px-3 py-1.5 text-sm"
+                            [class]="ctrl.aspect().id === option.id
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-surface text-muted-color hover:bg-surface-100 dark:hover:bg-surface-800'"
+                            [attr.aria-pressed]="ctrl.aspect().id === option.id"
+                            (click)="ctrl.setAspect(option)">{{ option.label }}</button>
+                    }
+                </div>
+                <button type="button"
+                        class="inline-flex cursor-pointer items-center gap-2 self-start text-sm text-primary hover:underline"
+                        (click)="resetCrop()">
+                    <i class="pi pi-undo"></i>Reset crop
+                </button>
+            </section>
+
+            <!-- Format -->
+            <section class="flex flex-col gap-3"
+                     aria-labelledby="format-title">
+                <p id="format-title"
+                   class="flex items-center gap-2 text-lg font-medium">
+                    <i class="pi pi-sync"></i>Convert to
+                </p>
+                <div class="flex flex-wrap gap-2"
+                     role="group"
+                     aria-label="Output format">
+                    @for (option of ctrl.formatOptions; track option.value) {
+                    <button type="button"
+                            class="inline-flex cursor-pointer items-center gap-1 rounded-md border px-3 py-1.5 text-sm"
+                            [class]="ctrl.format() === option.value
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-surface text-muted-color hover:bg-surface-100 dark:hover:bg-surface-800'"
+                            [attr.aria-pressed]="ctrl.format() === option.value"
+                            (click)="ctrl.setFormat(option.value)">
+                        {{ option.label }}
+                        @if (option.value === image.format) {
+                        <span class="text-xs opacity-75">(original)</span>
+                        }
+                    </button>
+                    }
+                </div>
+                <p class="text-xs text-muted-color">The server converts the image to the chosen format when you save.</p>
+            </section>
+
+            <!-- Save -->
+            <form novalidate
+                  (submit)="$event.preventDefault(); save()">
+                <ng-container *ngComponentOutlet="ctrl.saveButton().component; inputs: ctrl.saveButton().inputs"/>
+            </form>
+        </aside>
+    </div>
+    } @else {
+    <label for="image-file"
+           class="flex min-h-80 cursor-pointer flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed px-6 py-12 text-center transition-colors focus-within:border-primary"
+           [class]="ctrl.dragging()
+             ? 'border-primary bg-surface-100 dark:bg-surface-800'
+             : 'border-surface hover:bg-surface-100 dark:hover:bg-surface-800'"
+           (dragover)="onDragOver($event)"
+           (dragleave)="ctrl.setDragging(false)"
+           (drop)="onDrop($event)">
+        <i class="pi pi-cloud-upload text-4xl text-primary"></i>
+        <span class="text-lg font-medium">Drop an image here, or click to choose one</span>
+        <span class="text-sm text-muted-color">JPG, PNG, WEBP, GIF or BMP, up to {{ ctrl.maxSizeMb }} MB</span>
+        <input id="image-file"
+               type="file"
+               class="sr-only"
+               accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+               (change)="onFileInput($event)"/>
+    </label>
+    }
+</section>

@@ -71,3 +71,9 @@ h3, .logo-text {
 .p-toast {
     max-width: calc(100vw - 2rem);
 }
+
+/*CropperJS*/
+.image-cropper cropper-canvas {
+    height: 100%;
+    width: 100%;
+}
