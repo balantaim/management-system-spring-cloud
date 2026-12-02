@@ -10,5 +10,6 @@ export const environment = {
     // 'small' | 'large' | undefined (the default size)
     buttonSize: undefined,
     basePageSize: 24,
-    maxPageSize: 60
+    maxPageSize: 60,
+    maxImageSizeMb: 10
 };

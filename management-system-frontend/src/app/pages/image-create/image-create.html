@@ -16,7 +16,8 @@
         <div class="h-[60vh] min-h-96 overflow-hidden rounded-lg border border-surface bg-surface-100 dark:bg-surface-800">
             <app-image-cropper [src]="image.dataUrl"
                                [alt]="image.name"
-                               [aspectRatio]="ctrl.aspect().ratio"/>
+                               [active]="ctrl.cropActive()"
+                               [aspectRatio]="ctrl.cropAspect()?.ratio"/>
         </div>
 
         <!-- Side menu -->
@@ -47,18 +48,28 @@
                     @for (option of ctrl.aspectOptions; track option.id) {
                     <button type="button"
                             class="cursor-pointer rounded-md border px-3 py-1.5 text-sm"
-                            [class]="ctrl.aspect().id === option.id
+                            [class]="ctrl.cropAspect()?.id === option.id
                         ? 'border-primary bg-primary text-white'
                         : 'border-surface text-muted-color hover:bg-surface-100 dark:hover:bg-surface-800'"
-                            [attr.aria-pressed]="ctrl.aspect().id === option.id"
-                            (click)="ctrl.setAspect(option)">{{ option.label }}</button>
+                            [attr.aria-pressed]="ctrl.cropAspect()?.id === option.id"
+                            (click)="ctrl.toggleCrop(option)">{{ option.label }}</button>
                     }
                 </div>
-                <button type="button"
-                        class="inline-flex cursor-pointer items-center gap-2 self-start text-sm text-primary hover:underline"
-                        (click)="resetCrop()">
-                    <i class="pi pi-undo"></i>Reset crop
-                </button>
+
+                @if (ctrl.cropActive()) {
+                <div class="flex items-center justify-between gap-3">
+                    <button type="button"
+                            class="inline-flex cursor-pointer items-center gap-2 text-sm text-primary hover:underline"
+                            (click)="resetCrop()">
+                        <i class="pi pi-undo"></i>Reset crop
+                    </button>
+                    <form novalidate
+                          (submit)="$event.preventDefault(); applyCrop()">
+                        <ng-container *ngComponentOutlet="ctrl.applyButton().component; inputs: ctrl.applyButton().inputs"/>
+                    </form>
+                </div>
+                <p class="text-xs text-muted-color">Drag the outline to choose the area, then apply the crop. Click the selected shape again to cancel.</p>
+                }
             </section>
 
             <!-- Format -->

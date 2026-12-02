@@ -30,12 +30,15 @@ export const ASPECT_OPTIONS: AspectOption[] = [
     { id: '16-9', label: '16:9', ratio: 16 / 9 },
 ];
 
-/** The image the user chose, ready to be edited */
+/** The image the user is editing */
 export interface ImageSource {
     name: string;
+    /** What the editor window shows */
     dataUrl: string;
+    /** The current picture as a file: the uploaded file at first, the cropped result after "Apply crop" */
+    blob: Blob;
+    /** The format of the uploaded file */
     format: ImageFormat;
-    sizeBytes: number;
 }
 
 export interface CreateImageRequest {

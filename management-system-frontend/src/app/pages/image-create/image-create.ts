@@ -47,8 +47,17 @@ export class ImageCreate {
         this.cropper()?.reset();
     }
 
+    protected async applyCrop(): Promise<void> {
+        await this.ctrl.applyCrop(() => this.exportSelection());
+    }
+
     protected async save(): Promise<void> {
-        await this.ctrl.save(() => this.cropper()?.toBlob('image/png') ?? Promise.resolve(null));
+        await this.ctrl.save(() => this.exportSelection());
+    }
+
+    private exportSelection(): Promise<Blob | null> {
+        const { type, quality } = this.ctrl.exportSettings();
+        return this.cropper()?.toBlob(type, quality) ?? Promise.resolve(null);
     }
 
 }

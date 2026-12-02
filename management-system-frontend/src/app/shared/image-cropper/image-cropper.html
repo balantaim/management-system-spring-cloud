@@ -1,0 +1,8 @@
+@if (active()) {
+<div #stage
+     class="image-cropper h-full w-full"></div>
+} @else {
+<img class="h-full w-full object-contain"
+     [src]="src()"
+     [alt]="alt()"/>
+}
