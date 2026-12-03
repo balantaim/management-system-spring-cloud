@@ -2,7 +2,7 @@
 @import "@openng/optimus-ui-tailwindcss";
 @import "@openng/icons/openng-icons.css";
 
-/*Light Gallery library*/
+/* Light Gallery library */
 @import "lightgallery/css/lightgallery.css";
 @import "lightgallery/css/lg-thumbnail.css";
 @import "lightgallery/css/lg-zoom.css";
@@ -72,8 +72,24 @@ h3, .logo-text {
     max-width: calc(100vw - 2rem);
 }
 
-/*CropperJS*/
+/* CropperJS */
 .image-cropper cropper-canvas {
     height: 100%;
     width: 100%;
+}
+
+.checkerboard {
+    --check-a: #f1f5f9;
+    --check-b: #e2e8f0;
+    background-color: var(--check-a);
+    background-image:
+            linear-gradient(45deg, var(--check-b) 25%, transparent 25%, transparent 75%, var(--check-b) 75%),
+            linear-gradient(45deg, var(--check-b) 25%, transparent 25%, transparent 75%, var(--check-b) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+}
+
+.app-dark .checkerboard {
+    --check-a: #26262a;
+    --check-b: #333338;
 }

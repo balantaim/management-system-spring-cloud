@@ -13,7 +13,7 @@
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_20rem]">
 
         <!-- Editor window -->
-        <div class="h-[60vh] min-h-96 overflow-hidden rounded-lg border border-surface bg-surface-100 dark:bg-surface-800">
+        <div class="checkerboard h-[60vh] min-h-96 overflow-hidden rounded-lg border border-surface">
             <app-image-cropper [src]="image.dataUrl"
                                [alt]="image.name"
                                [active]="ctrl.cropActive()"
@@ -92,7 +92,7 @@
                             (click)="ctrl.setFormat(option.value)">
                         {{ option.label }}
                         @if (option.value === image.format) {
-                        <span class="text-xs opacity-75">(original)</span>
+                        <span class="text-xs opacity-75">(current)</span>
                         }
                     </button>
                     }
@@ -127,3 +127,6 @@
     </label>
     }
 </section>
+
+<!-- Add custom spacing between section and footer -->
+<div class="h-26"></div>

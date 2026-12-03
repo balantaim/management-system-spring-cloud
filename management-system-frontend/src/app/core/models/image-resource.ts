@@ -37,7 +37,7 @@ export interface ImageSource {
     dataUrl: string;
     /** The current picture as a file: the uploaded file at first, the cropped result after "Apply crop" */
     blob: Blob;
-    /** The format of the uploaded file */
+    /** The format of the current picture. A crop can change it (GIF and BMP become PNG). */
     format: ImageFormat;
 }
 

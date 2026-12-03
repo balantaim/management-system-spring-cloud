@@ -11,5 +11,7 @@ export const environment = {
     buttonSize: undefined,
     basePageSize: 24,
     maxPageSize: 60,
-    maxImageSizeMb: 10
+    maxImageSizeMb: 10,
+    // Between 0.1 and 1
+    cropSelectionCoverage: 1
 };

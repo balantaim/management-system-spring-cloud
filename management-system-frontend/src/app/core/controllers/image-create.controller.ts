@@ -15,6 +15,7 @@ import {UiItem} from "../models/ui-config";
 import {environment} from "../../../environments/environment";
 
 
+
 const DEFAULT_MAX_MB = 10;
 
 /** A missing or invalid value in the environment falls back to the default */
@@ -31,6 +32,28 @@ const FORMAT_BY_MIME: Partial<Record<string, ImageFormat>> = {
     'image/gif': 'gif',
     'image/bmp': 'bmp',
 };
+
+interface ExportSettings {
+    type: string;
+    quality?: number;
+    /** The format of the file the browser writes */
+    format: ImageFormat;
+}
+
+/** What the browser can write for a cropped picture: JPG and WEBP stay as they are, everything else becomes PNG */
+function exportFor(format: ImageFormat): ExportSettings {
+    switch (format) {
+        case 'jpg': {
+            return { type: 'image/jpeg', quality: 0.95, format: 'jpg' };
+        }
+        case 'webp': {
+            return { type: 'image/webp', quality: 0.95, format: 'webp' };
+        }
+        default: {
+            return { type: 'image/png', format: 'png' };
+        }
+    }
+}
 
 @Injectable()
 export class ImageCreateController {
@@ -64,20 +87,7 @@ export class ImageCreateController {
             : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
     });
 
-    /** A cropped picture keeps the format of the original where the browser can write it */
-    readonly exportSettings = computed<{ type: string; quality?: number }>(() => {
-        switch (this.source()?.format) {
-            case 'jpg': {
-                return { type: 'image/jpeg', quality: 0.95 };
-            }
-            case 'webp': {
-                return { type: 'image/webp', quality: 0.95 };
-            }
-            default: {
-                return { type: 'image/png' };
-            }
-        }
-    });
+    readonly exportSettings = computed(() => exportFor(this.source()?.format ?? 'png'));
 
     /** Loaded dynamically, like the buttons of the other pages; the spinner shows while applying */
     readonly applyButton = computed<UiItem>(() => ({
@@ -160,6 +170,7 @@ export class ImageCreateController {
         this.applying.set(true);
 
         try {
+            const settings = this.exportSettings();
             const blob = await getBlob();
 
             if (blob === null) {
@@ -169,7 +180,7 @@ export class ImageCreateController {
 
             const dataUrl = await this.readAsDataUrl(blob);
 
-            this.source.set({ ...image, dataUrl, blob });
+            this.source.set({ ...image, dataUrl, blob, format: settings.format });
             this.cropAspect.set(null);
         } catch (error) {
             this.logger.error('Could not crop the image', error);
