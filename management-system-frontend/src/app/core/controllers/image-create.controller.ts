@@ -178,7 +178,7 @@ export class ImageCreateController {
         {
             id: 'rotate-right',
             label: 'Rotate right',
-            icon: 'pi pi-redo',
+            icon: 'pi pi-refresh',
             run: () => {
                 void this.updateTransform(rotateBy(this.transform(), 90));
             },
