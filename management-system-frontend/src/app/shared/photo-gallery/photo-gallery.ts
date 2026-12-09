@@ -23,6 +23,9 @@ export class PhotoGallery {
     protected readonly ctrl = inject(PhotoGalleryController);
     protected readonly features = [withThumbnail({thumbWidth: 100}), withZoom()];
 
+    /** On phones lightGallery hides the arrows, the close button and the download button by default; this shows them */
+    protected readonly mobileSettings = { controls: true, showCloseIcon: true, download: true };
+
     constructor() {
         // the controller works on whatever list the page provides
         effect(() => {

@@ -68,7 +68,7 @@ export class HomeController {
         {value: '4.8M', label: 'Images stored'},
         {value: '12,000+', label: 'Happy customers'},
         {value: '99.9%', label: 'Uptime last year'},
-        {value: '24', label: 'People on the team'},
+        {value: '1', label: 'People on the team'},
     ];
 
     readonly values: HomeValue[] = [

@@ -58,7 +58,7 @@ export class ImageCropper {
                         untracked(() => this.create(src));
                     }
                 },
-                { injector: this.injector },
+                {injector: this.injector},
             );
 
             onCleanup(() => {
@@ -93,7 +93,7 @@ export class ImageCropper {
         const width = Math.max(1, Math.round(selection.width * scale));
         const height = Math.max(1, Math.round(selection.height * scale));
 
-        const canvas = await selection.$toCanvas({ width, height });
+        const canvas = await selection.$toCanvas({width, height});
         return new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, quality));
     }
 
@@ -118,7 +118,7 @@ export class ImageCropper {
         image.src = src;
         this.source = image;
 
-        const cropper = new Cropper(image, { container });
+        const cropper = new Cropper(image, {container});
         this.cropper = cropper;
 
         // hidden until the user starts a crop, so only the picture is visible

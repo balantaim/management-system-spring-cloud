@@ -40,8 +40,8 @@ export class DemosController {
 
     /** Only date and name are sort buttons; type and tag are filters now. Add entries here to bring sort buttons back. */
     readonly sortOptions: SortOption[] = [
-        { key: 'date', label: 'Date', icon: 'pi pi-calendar', defaultDirection: 'desc' },
-        { key: 'name', label: 'Name', icon: 'pi pi-sort-alpha-down', defaultDirection: 'asc' },
+        {key: 'date', label: 'Date', icon: 'pi pi-calendar', defaultDirection: 'desc'},
+        {key: 'name', label: 'Name', icon: 'pi pi-sort-alpha-down', defaultDirection: 'asc'},
     ];
 
     readonly sortKey = signal<SortKey>('date');
@@ -57,13 +57,13 @@ export class DemosController {
 
     /** What the search box looks at; add an entry (and a case in `photos`) to search another field */
     readonly searchFieldOptions: SearchFieldOption[] = [
-        { value: 'name', label: 'Name' },
-        { value: 'tag', label: 'Tag' },
+        {value: 'name', label: 'Name'},
+        {value: 'tag', label: 'Tag'},
     ];
 
     readonly searchField = signal<SearchField>('name');
 
-    private readonly filterModel = signal({ search: '' });
+    private readonly filterModel = signal({search: ''});
     private readonly filterForm = form(this.filterModel);
 
     /** The search input is loaded dynamically; its label follows the chosen field */
@@ -90,7 +90,7 @@ export class DemosController {
         }
 
         return [...counts.entries()]
-            .map(([type, count]) => ({ type, count }))
+            .map(([type, count]) => ({type, count}))
             .sort((a, b) => a.type.localeCompare(b.type));
     });
 
@@ -240,7 +240,7 @@ export class DemosController {
     /** Clears the ticked types and the typed text; the chosen search field stays */
     clearFilters(): void {
         this.selectedTypes.set(new Set());
-        this.filterModel.set({ search: '' });
+        this.filterModel.set({search: ''});
     }
 
     /** The image shown in the grid: the thumb if there is one, the default picture if loading failed */

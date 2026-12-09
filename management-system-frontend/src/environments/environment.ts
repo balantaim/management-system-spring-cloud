@@ -13,5 +13,7 @@ export const environment = {
     maxPageSize: 60,
     maxImageSizeMb: 10,
     // Between 0.1 and 1
-    cropSelectionCoverage: 1
+    cropSelectionCoverage: 1,
+    // the starting value of the quality slider (1 to 100)
+    defaultImageQuality: 100,
 };

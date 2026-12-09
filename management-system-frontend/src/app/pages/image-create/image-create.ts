@@ -43,6 +43,10 @@ export class ImageCreate {
         }
     }
 
+    protected onQuality(event: Event): void {
+        this.ctrl.setQuality(Number((event.target as HTMLInputElement).value));
+    }
+
     protected resetCrop(): void {
         this.cropper()?.reset();
     }
@@ -55,9 +59,9 @@ export class ImageCreate {
         await this.ctrl.save(() => this.exportSelection());
     }
 
+    /** The outlined area as a lossless PNG; the final encoding happens once, when the picture is saved */
     private exportSelection(): Promise<Blob | null> {
-        const { type, quality } = this.ctrl.exportSettings();
-        return this.cropper()?.toBlob(type, quality) ?? Promise.resolve(null);
+        return this.cropper()?.toBlob('image/png') ?? Promise.resolve(null);
     }
 
 }

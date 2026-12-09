@@ -35,6 +35,39 @@
                 </button>
             </div>
 
+            <!-- Details -->
+            <section class="flex flex-col gap-3"
+                     aria-labelledby="details-title">
+                <p id="details-title"
+                   class="flex items-center gap-2 text-lg font-medium">
+                    <i class="pi pi-file-edit"></i>Details
+                </p>
+                @for (item of ctrl.fields; track item.id) {
+                <ng-container *ngComponentOutlet="item.component; inputs: item.inputs"/>
+                }
+            </section>
+
+            <!-- Rotate and flip -->
+            <section class="flex flex-col gap-3"
+                     aria-labelledby="transform-title">
+                <p id="transform-title"
+                   class="flex items-center gap-2 text-lg font-medium">
+                    <i class="pi pi-arrow-right-arrow-left"></i>Rotate and flip
+                </p>
+                <div class="grid grid-cols-2 gap-2"
+                     role="group"
+                     aria-label="Rotate and flip">
+                    @for (action of ctrl.transformActions; track action.id) {
+                    <button type="button"
+                            class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-surface px-3 py-1.5 text-sm text-muted-color disabled:cursor-not-allowed disabled:opacity-40 enabled:hover:bg-surface-100 dark:enabled:hover:bg-surface-800"
+                            [disabled]="ctrl.busy()"
+                            (click)="action.run()">
+                        <i [class]="action.icon"></i>{{ action.label }}
+                    </button>
+                    }
+                </div>
+            </section>
+
             <!-- Crop -->
             <section class="flex flex-col gap-3"
                      aria-labelledby="crop-title">
@@ -61,7 +94,7 @@
                     <button type="button"
                             class="inline-flex cursor-pointer items-center gap-2 text-sm text-primary hover:underline"
                             (click)="resetCrop()">
-                        <i class="pi pi-undo"></i>Reset crop
+                        <i class="pi pi-replay"></i>Reset crop
                     </button>
                     <form novalidate
                           (submit)="$event.preventDefault(); applyCrop()">
@@ -92,11 +125,31 @@
                             (click)="ctrl.setFormat(option.value)">
                         {{ option.label }}
                         @if (option.value === image.format) {
-                        <span class="text-xs opacity-75">(current)</span>
+                        <span class="text-xs opacity-75">(original)</span>
                         }
                     </button>
                     }
                 </div>
+
+                @if (ctrl.qualityApplies()) {
+                <div class="flex flex-col gap-1">
+                    <label for="image-quality"
+                           class="flex items-center justify-between text-sm">
+                        <span>Quality</span>
+                        <span class="text-muted-color">{{ ctrl.quality() }}%</span>
+                    </label>
+                    <input id="image-quality"
+                           type="range"
+                           min="1"
+                           max="100"
+                           step="1"
+                           class="w-full cursor-pointer accent-primary"
+                           [value]="ctrl.quality()"
+                           (input)="onQuality($event)"/>
+                    <p class="text-xs text-muted-color">A lower quality makes a smaller file.</p>
+                </div>
+                }
+
                 <p class="text-xs text-muted-color">The server converts the image to the chosen format when you save.</p>
             </section>
 
@@ -127,6 +180,3 @@
     </label>
     }
 </section>
-
-<!-- Add custom spacing between section and footer -->
-<div class="h-26"></div>

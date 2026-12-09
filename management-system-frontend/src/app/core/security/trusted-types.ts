@@ -42,7 +42,7 @@ export function installTrustedTypesPolicy(): void {
     DOMPurify.sanitize('');
 
     try {
-        factory.createPolicy('default', { createHTML: (input) => sanitize(input) });
+        factory.createPolicy('default', {createHTML: (input) => sanitize(input)});
     } catch (error) {
         console.error('[trusted-types] The default policy could not be created. Is "default" in the CSP trusted-types list?', error);
     }
