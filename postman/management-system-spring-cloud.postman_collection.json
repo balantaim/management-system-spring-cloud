@@ -911,30 +911,17 @@
       "name": "Images",
       "item": [
         {
-          "name": "all user images",
+          "name": "get user images",
           "event": [
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 200\", function () {",
                   "    pm.response.to.have.status(200);",
                   "});"
-                ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
-              }
-            },
-            {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  ""
-                ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                ]
               }
             }
           ],
@@ -956,8 +943,11 @@
             "header": [
               {
                 "key": "Client-Platform-Id",
-                "value": "1000",
-                "type": "text"
+                "value": "1000"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{USER_ID}}"
               }
             ],
             "url": {
@@ -973,30 +963,17 @@
           "response": []
         },
         {
-          "name": "get remaining tokens",
+          "name": "get remaining user attepts",
           "event": [
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status code is 200\", function () {",
                   "    pm.response.to.have.status(200);",
                   "});"
-                ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
-              }
-            },
-            {
-              "listen": "prerequest",
-              "script": {
-                "exec": [
-                  ""
-                ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
+                ]
               }
             }
           ],
@@ -1018,8 +995,11 @@
             "header": [
               {
                 "key": "Client-Platform-Id",
-                "value": "1000",
-                "type": "text"
+                "value": "1000"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{USER_ID}}"
               }
             ],
             "url": {
@@ -1031,6 +1011,280 @@
                 "images",
                 "get-remaining-tokens",
                 "{{USER_ID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "var body = pm.response.json();",
+                  "pm.test(\"Response carries an imageId\", function () {",
+                  "    pm.expect(body.imageId).to.be.a(\"string\").and.not.empty;",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ACCESS_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Client-Platform-Id",
+                "value": "1000"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{USER_ID}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "/home/balantaim/Downloads/management_system_architecture_v2.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{GATEWAY_BASE_URL}}/images/upload",
+              "host": [
+                "{{GATEWAY_BASE_URL}}"
+              ],
+              "path": [
+                "images",
+                "upload"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get image",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ACCESS_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "User-Id",
+                "value": "{{USER_ID}}"
+              }
+            ],
+            "url": {
+              "raw": "{{GATEWAY_BASE_URL}}/images/34e49c6e-0859-4820-ac37-5999b4aeb5ab.png",
+              "host": [
+                "{{GATEWAY_BASE_URL}}"
+              ],
+              "path": [
+                "images",
+                "34e49c6e-0859-4820-ac37-5999b4aeb5ab.png"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "convert image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ACCESS_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Client-Platform-Id",
+                "value": "1000"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{USER_ID}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"imageFormat\": \"jpg\",\n    \"imageId\": \"fca99469-195b-4124-bc3a-ee99bc720eed.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{GATEWAY_BASE_URL}}/images/convert",
+              "host": [
+                "{{GATEWAY_BASE_URL}}"
+              ],
+              "path": [
+                "images",
+                "convert"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ACCESS_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Client-Platform-Id",
+                "value": "1000"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{USER_ID}}"
+              }
+            ],
+            "url": {
+              "raw": "{{GATEWAY_BASE_URL}}/images/34e49c6e-0859-4820-ac37-5999b4aeb5ab.png",
+              "host": [
+                "{{GATEWAY_BASE_URL}}"
+              ],
+              "path": [
+                "images",
+                "34e49c6e-0859-4820-ac37-5999b4aeb5ab.png"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "replace image",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ACCESS_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Client-Platform-Id",
+                "value": "1000"
+              },
+              {
+                "key": "User-Id",
+                "value": "{{USER_ID}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [
+                    "/home/balantaim/Downloads/Pasted image.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{GATEWAY_BASE_URL}}/images/f8f22729-1dba-4b3b-9195-bf9f8c64a0a6.png",
+              "host": [
+                "{{GATEWAY_BASE_URL}}"
+              ],
+              "path": [
+                "images",
+                "f8f22729-1dba-4b3b-9195-bf9f8c64a0a6.png"
               ]
             }
           },
