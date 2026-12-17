@@ -51,4 +51,4 @@ bucket:
 image:
   storage:
     dir: ${IMAGE_STORAGE_DIR:./files}
-
+    file-limit: 500

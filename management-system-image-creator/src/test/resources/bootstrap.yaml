@@ -1,0 +1,12 @@
+spring:
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}
+  cloud:
+    config:
+      enabled: false
+      fail-fast: false
+      retry:
+        max-attempts: 4
+        initial-interval: 1000
+        multiplier: 1.5
+        max-interval: 6000
