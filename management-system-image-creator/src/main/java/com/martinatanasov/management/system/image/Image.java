@@ -38,10 +38,10 @@ public class Image {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "image_id", unique = true, nullable = false, updatable = false, length = 255)
+    @Column(name = "image_id", unique = true, nullable = false, updatable = false, length = 50)
     private String imageId;
 
-    @Column(name = "user_id", nullable = false, length = 150)
+    @Column(name = "user_id", nullable = false, length = 36)
     private String userId;
 
     @CreatedDate

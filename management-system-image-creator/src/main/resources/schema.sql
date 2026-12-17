@@ -3,8 +3,8 @@ CREATE SEQUENCE IF NOT EXISTS images_id_seq START WITH 1 INCREMENT BY 5;
 CREATE TABLE IF NOT EXISTS images
 (
     id         BIGINT       NOT NULL DEFAULT NEXTVAL('images_id_seq'),
-    image_id   VARCHAR(255) NOT NULL,
-    user_id    VARCHAR(150) NOT NULL,
+    image_id   VARCHAR(50) NOT NULL,
+    user_id    VARCHAR(36) NOT NULL,
     created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     version    BIGINT       NOT NULL DEFAULT 0,

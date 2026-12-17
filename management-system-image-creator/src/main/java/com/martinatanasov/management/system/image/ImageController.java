@@ -100,6 +100,7 @@ class ImageController {
         return handleImageResponse(result);
     }
 
+    //Todo images per user
     @GetMapping("/images")
     public ResponseEntity<ImageGalleryDto> getAllImages() {
         return ResponseEntity.ok().body(new ImageGalleryDto(imageService.listImages()));
@@ -110,11 +111,11 @@ class ImageController {
     }
 
     private boolean isImageIdValid(String imageId) {
-        return imageId == null || imageId.length() > 255;
+        return imageId == null || imageId.length() < 36 || imageId.length() > 50;
     }
 
     private boolean isUserIdValid(String userId) {
-        return userId != null && userId.length() <= 150;
+        return userId != null && userId.length() != 36;
     }
 
     private ResponseEntity<ImageDto> handleImageResponse(ImageResult result) {
