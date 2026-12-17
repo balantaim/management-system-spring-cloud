@@ -1,4 +1,8 @@
 package com.martinatanasov.management.system.image;
 
-record ImageDto(String imageId, String remainingTokens) {
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+record ImageDto(
+        @JsonProperty("imageId") String imageId,
+        @JsonProperty("remainingTokens") String remainingTokens) {
 }

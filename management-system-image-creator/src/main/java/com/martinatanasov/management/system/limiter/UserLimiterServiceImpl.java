@@ -3,6 +3,7 @@ package com.martinatanasov.management.system.limiter;
 import io.github.bucket4j.Bucket;
 import io.github.bucket4j.ConsumptionProbe;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -15,7 +16,11 @@ import java.util.concurrent.ConcurrentHashMap;
 class UserLimiterServiceImpl implements UserLimiterService {
 
     private final Map<String, Bucket> userBuckets = new ConcurrentHashMap<>();
-    private static final long TOKENS_PER_DAY = 50;
+    private final long TOKENS_PER_DAY;
+
+    UserLimiterServiceImpl(@Value("${bucket.max-user-limit}") long tokensPerDay) {
+        this.TOKENS_PER_DAY = tokensPerDay;
+    }
 
     @Override
     public boolean canConvert(String userId) {
